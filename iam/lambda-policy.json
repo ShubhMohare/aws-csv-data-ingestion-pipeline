@@ -1,0 +1,22 @@
+
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ReadCSVFromS3",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": "arn:aws:s3:::YOUR_BUCKET_NAME/*.csv"
+        },
+        {
+            "Sid": "WriteProductsToDynamoDB",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:BatchWriteItem"
+            ],
+            "Resource": "arn:aws:dynamodb:ap-southeast-2:YOUR_ACCOUNT_ID:table/products-table"
+        }
+    ]
+}
